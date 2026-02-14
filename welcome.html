@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Mrs Potato ❤️</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .welcome-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        
+        .welcome-title {
+            color: var(--pink-primary);
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+        
+        .welcome-heart {
+            font-size: 4rem;
+            color: var(--pink-primary);
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .game-button {
+            background: linear-gradient(135deg, var(--pink-primary), var(--pink-dark));
+            border: none;
+            color: white;
+            padding: 1rem 3rem;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .game-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 30px rgba(255, 105, 180, 0.5);
+            background: linear-gradient(135deg, var(--pink-dark), var(--pink-primary));
+            color: white;
+        }
+        
+        .game-button img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+        }
+        
+        .welcome-message {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container">
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+    </div>
+
+    <!-- Welcome Container -->
+    <div class="welcome-container">
+        <div class="text-center">
+            <i class="bi bi-heart-fill welcome-heart"></i>
+            <h1 class="welcome-title">So, You Are Mrs Potato!</h1>
+            <p class="welcome-message">Welcome, my love! ❤️</p>
+            
+            <a href="quiz.html" class="game-button">
+                <img src="./meme-removebg-preview.png" alt="Game">
+                <i class="bi bi-heart-fill"></i>Let's Play Some Game
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check if user is authenticated
+        if (sessionStorage.getItem('authenticated') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
+

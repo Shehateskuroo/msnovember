@@ -1,0 +1,309 @@
+/* Color Variables */
+:root {
+    --pink-primary: #ff69b4;
+    --pink-light: #ffb6c1;
+    --pink-dark: #ff1493;
+    --black-bg: #0a0a0a;
+    --black-card: #1a1a1a;
+    --text-white: #ffffff;
+}
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, var(--black-bg) 0%, #1a0a1a 50%, var(--black-bg) 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Floating Hearts Background */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    color: var(--pink-primary);
+    font-size: 20px;
+    opacity: 0.3;
+    animation: float 15s infinite ease-in-out;
+}
+
+.heart:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+    font-size: 25px;
+}
+
+.heart:nth-child(2) {
+    left: 20%;
+    animation-delay: 2s;
+    font-size: 18px;
+}
+
+.heart:nth-child(3) {
+    left: 30%;
+    animation-delay: 4s;
+    font-size: 22px;
+}
+
+.heart:nth-child(4) {
+    left: 40%;
+    animation-delay: 1s;
+    font-size: 20px;
+}
+
+.heart:nth-child(5) {
+    left: 50%;
+    animation-delay: 3s;
+    font-size: 24px;
+}
+
+.heart:nth-child(6) {
+    left: 60%;
+    animation-delay: 5s;
+    font-size: 19px;
+}
+
+.heart:nth-child(7) {
+    left: 70%;
+    animation-delay: 2.5s;
+    font-size: 21px;
+}
+
+.heart:nth-child(8) {
+    left: 80%;
+    animation-delay: 4.5s;
+    font-size: 23px;
+}
+
+.heart::before {
+    content: '❤️';
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.3;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Main Card */
+.main-card {
+    background: rgba(26, 26, 26, 0.95);
+    border: 2px solid var(--pink-primary);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.3),
+                0 0 60px rgba(255, 105, 180, 0.2),
+                inset 0 0 20px rgba(255, 105, 180, 0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Heart Icon */
+.heart-icon {
+    font-size: 4rem;
+    color: var(--pink-primary);
+    animation: heartbeat 1.5s ease-in-out infinite;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    10%, 30% {
+        transform: scale(1.1);
+    }
+    20%, 40% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+/* Pink Text */
+.pink-text {
+    color: var(--pink-primary);
+    text-shadow: 0 0 10px rgba(255, 105, 180, 0.5),
+                 0 0 20px rgba(255, 105, 180, 0.3);
+}
+
+/* Message Box */
+.message-box {
+    background: rgba(255, 105, 180, 0.1);
+    border-left: 4px solid var(--pink-primary);
+    padding: 2rem;
+    border-radius: 10px;
+    margin: 2rem 0;
+}
+
+/* Decorative Hearts */
+.decorative-hearts {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    font-size: 2rem;
+    color: var(--pink-primary);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.decorative-hearts i {
+    animation: rotate 3s linear infinite;
+}
+
+.decorative-hearts i:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.decorative-hearts i:nth-child(3) {
+    animation-delay: 1s;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Feature Boxes */
+.feature-box {
+    background: rgba(255, 105, 180, 0.05);
+    border: 1px solid rgba(255, 105, 180, 0.3);
+    border-radius: 15px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.feature-box:hover {
+    background: rgba(255, 105, 180, 0.15);
+    border-color: var(--pink-primary);
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(255, 105, 180, 0.3);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    color: var(--pink-primary);
+    display: block;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.feature-box:nth-child(2) .feature-icon {
+    animation-delay: 0.3s;
+}
+
+.feature-box:nth-child(3) .feature-icon {
+    animation-delay: 0.6s;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Special Message */
+.special-message {
+    margin-top: 2rem;
+}
+
+/* Footer Message */
+.footer-message {
+    border-top: 1px solid rgba(255, 105, 180, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-card {
+        margin: 1rem;
+    }
+    
+    .card-body {
+        padding: 2rem !important;
+    }
+    
+    h1.display-3 {
+        font-size: 2.5rem;
+    }
+    
+    .heart-icon {
+        font-size: 3rem;
+    }
+    
+    .decorative-hearts {
+        gap: 1rem;
+        font-size: 1.5rem;
+    }
+    
+    .feature-icon {
+        font-size: 2rem;
+    }
+}
+
+/* Additional Glow Effects */
+.text-white {
+    color: var(--text-white) !important;
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+

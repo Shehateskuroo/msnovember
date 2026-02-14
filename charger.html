@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charger - Recharge</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .charger-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+        }
+
+        .charger-message {
+            color: var(--pink-primary);
+            font-size: 1.5rem;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .charge-button {
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.3), rgba(255, 105, 180, 0.1));
+            border: 2px solid var(--pink-primary);
+            border-radius: 15px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 200px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .charge-button:hover {
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.4), rgba(255, 105, 180, 0.2));
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+        }
+
+        .charge-button:active {
+            transform: scale(0.98);
+        }
+
+        .battery-display {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            max-width: 250px;
+            height: 30px;
+            background: rgba(255, 105, 180, 0.1);
+            border: 2px solid var(--pink-primary);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff69b4, #ff1493);
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .charge-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .video-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .video-overlay video {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.5);
+        }
+
+        .kiss-button {
+            background: var(--pink-primary);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .kiss-button:hover {
+            background: #ff1493;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container">
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+    </div>
+
+    <!-- Video Overlay -->
+    <div class="video-overlay" id="videoOverlay">
+        <video id="chargerVideo" controls>
+            <source src="./kiss.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <button class="kiss-button" id="kissButton" style="display: none;">Kiss Me 💋</button>
+    </div>
+
+    <!-- Charger Container -->
+    <div class="charger-container">
+        <p class="charger-message">feeling kinda low, feeling drain don't worry, im charger is here to recharge your cute ahh 🔋</p>
+        
+        <button class="charge-button" id="chargeButton">
+            <div class="charge-icon">⚡</div>
+            <div class="battery-display" id="batteryDisplay">Battery: 0%</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progressBar"></div>
+            </div>
+            <div style="color: var(--pink-primary); font-size: 1.1rem;">Tap to Charge ❤️</div>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check if user is authenticated
+        if (sessionStorage.getItem('authenticated') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        const chargeButton = document.getElementById('chargeButton');
+        const progressBar = document.getElementById('progressBar');
+        const batteryDisplay = document.getElementById('batteryDisplay');
+        const chargeAmount = 10; // Each tap adds 10%
+        const videoOverlay = document.getElementById('videoOverlay');
+        const chargerVideo = document.getElementById('chargerVideo');
+        const kissButton = document.getElementById('kissButton');
+        let videoPlayed = false;
+
+        // Reset charge level on reload (bar resets to 0 when the page is refreshed)
+        sessionStorage.setItem('chargeLevel', '0');
+        let chargeLevel = 0;
+        updateDisplay();
+
+        chargeButton.addEventListener('click', function() {
+            // Increase charge level
+            if (chargeLevel < 100) {
+                chargeLevel += chargeAmount;
+                if (chargeLevel > 100) {
+                    chargeLevel = 100;
+                }
+                // Save to sessionStorage
+                sessionStorage.setItem('chargeLevel', chargeLevel);
+                updateDisplay();
+                
+                // Show video when fully charged
+                if (chargeLevel === 100 && !videoPlayed) {
+                    videoPlayed = true;
+                    videoOverlay.classList.add('show');
+                    chargerVideo.play().catch(e => console.log('Video play error:', e));
+                }
+            }
+        });
+        
+        // Show kiss button when video ends
+        chargerVideo.addEventListener('ended', function() {
+            kissButton.style.display = 'block';
+        });
+        
+        kissButton.addEventListener('click', function() {
+            // Navigate to the kiss page
+            window.location.href = 'kiss.html';
+        });
+
+        function updateDisplay() {
+            progressBar.style.width = chargeLevel + '%';
+            batteryDisplay.textContent = `Battery: ${chargeLevel}%`;
+            
+            // Optional: Add visual feedback when fully charged
+            if (chargeLevel === 100) {
+                chargeButton.style.boxShadow = '0 0 30px rgba(255, 105, 180, 0.6)';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Surprise Fight</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body{
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background: radial-gradient(circle at top left, rgba(255,105,180,0.05), transparent 20%), #0b0b0b;
+            color: var(--pink-primary);
+            padding:2rem;
+            text-align:center;
+        }
+        /* Use global floating hearts from style.css */
+        .card-like{
+            max-width:700px;
+            width:100%;
+            background: transparent;
+            border: none;
+        }
+        .title{
+            font-size:1.8rem;
+            font-weight:700;
+            margin-bottom:1rem;
+        }
+        .surprise-img{
+            width:320px;
+            height:220px;
+            object-fit:cover;
+            border-radius:12px;
+            box-shadow:0 8px 30px rgba(0,0,0,0.6);
+            margin: 0.8rem auto 1.2rem;
+            display:block;
+        }
+        .fight-button{
+            background: var(--pink-primary);
+            color:#fff;
+            padding:0.8rem 1.8rem;
+            border-radius:10px;
+            border:none;
+            font-weight:700;
+            cursor:pointer;
+            box-shadow:0 8px 20px rgba(255,105,180,0.2);
+        }
+        .winner-message{
+            font-size:1.6rem;
+            font-weight:700;
+            margin-top:0.6rem;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,105,180,0.4);
+        }
+        .claim-button{
+            display:inline-block;
+            margin-top:1rem;
+            background: var(--pink-primary);
+            color:#fff;
+            padding:0.7rem 1.6rem;
+            border-radius:10px;
+            border:none;
+            font-weight:700;
+            cursor:pointer;
+            box-shadow:0 8px 20px rgba(255,105,180,0.2);
+        }
+        .winner-img{
+            width:320px;
+            height:220px;
+            object-fit:cover;
+            border-radius:12px;
+            box-shadow:0 8px 30px rgba(0,0,0,0.6);
+            margin: 0.8rem auto 1.2rem;
+            display:block;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container">
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+    </div>
+    <div class="card-like">
+        <div class="title">Surprise! You have to fight me for it!</div>
+        <img src="./wanna get a slap_.jpg" alt="surprise image" class="surprise-img" id="surpriseImg">
+        <div>
+            <button class="fight-button" id="fightBtn">FIGHT ME</button>
+        </div>
+
+        <!-- Winner area (hidden until user wins) -->
+        <div id="winnerArea" style="display:none; margin-top:1rem;">
+            <div class="winner-message">Oh shit — you won!</div>
+            <img id="winnerImg" class="winner-img" src="./max.jpg" alt="Winner surprise">
+            <div>
+                <button id="claimBtn" class="claim-button">Okay, here's your surprise since you won</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Audio -->
+    <audio id="backgroundAudio" loop>
+        <source src="./George Michael - Careless Whisper (Instrumental - Official Audio) - georgemichaelVEVO (youtube).mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Play background audio when user wins
+        const backgroundAudio = document.getElementById('backgroundAudio');
+
+        // Show winner area when the user 'wins' the fight
+        document.getElementById('fightBtn').addEventListener('click', function(){
+            // hide fight button
+            this.style.display = 'none';
+            // reveal winner area
+            const winnerArea = document.getElementById('winnerArea');
+            winnerArea.style.display = 'block';
+            // play background audio
+            backgroundAudio.play().catch(e => console.log('Audio play error:', e));
+            // optional: scroll into view
+            winnerArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Claim button navigates to index.html
+        document.getElementById('claimBtn').addEventListener('click', function(){
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

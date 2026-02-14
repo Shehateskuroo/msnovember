@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Lovely Valentine ❤️</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Spinning record player */
+        .record-player {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .record-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 1.5rem;
+            background: radial-gradient(circle, #333 0%, #111 100%);
+            border-radius: 50%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8), inset 0 0 20px rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .record-album {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 30px rgba(255,105,180,0.5);
+            animation: spin 8s linear infinite;
+        }
+        .record-album.paused {
+            animation-play-state: paused;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .play-btn {
+            background: var(--pink-primary);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255,105,180,0.4);
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+        .play-btn:hover {
+            background: #ff1493;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container">
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center position-relative">
+        <div class="row w-100">
+            <div class="col-12">
+                <div class="text-center p-5">
+                        <!-- Header -->
+                        <div class="mb-4">
+                            <i class="bi bi-heart-fill heart-icon"></i>
+                            <h1 class="display-3 fw-bold mb-3 pink-text">Happy Valentine's Day</h1>
+                            <h2 class="h3 mb-4 text-white">My Beautiful Sweet Potato</h2>
+                        </div>
+
+                        <!-- Record Player -->
+                        <div class="record-player">
+                            <div class="record-container">
+                                <img id="recordAlbum" class="record-album paused" src="./Sade_-_Kiss_of_Life.png" alt="Album Art">
+                            </div>
+                            <button id="playBtn" class="play-btn">▶️</button>
+                        </div>
+
+                        <!-- Main Message -->
+                        <div style="max-width: 700px; margin: 2rem auto;">
+                            <p class="text-white mb-3" style="font-size: 1.1rem; line-height: 1.8;">
+                                Even though distance kept us apart today, you still found a way to be close to me. You didn't just tell me you care, you built something for me. That means more than you probably realize.
+                            </p>
+                            <p class="text-white mb-3" style="font-size: 1.1rem; line-height: 1.8;">
+                                So I made this for you too. Not just as a gift, but as proof that what we have is real, intentional, and worth creating for.
+                            </p>
+                            <p class="text-white mb-3" style="font-size: 1.1rem; line-height: 1.8;">
+                                We didn't get February 14 the way we planned, but I know this isn't forever. One day, there won't be screens, calls, or distance between us. Just you and me, together, where I finally get to use that coupon properly with unlimited kisses, no expiration date.
+                            </p>
+                            <p class="text-white mb-4" style="font-size: 1.1rem; line-height: 1.8;">
+                                Until then, this is my reminder to you:<br>
+                                I'm here. I choose you. And I'm not going anywhere.
+                            </p>
+                            <p class="pink-text mb-0" style="font-size: 1.1rem; font-weight: 600;">
+                                Happy Valentine's Day. ❤️
+                            </p>
+                        </div>
+
+                        <!-- Decorative Hearts -->
+                        <div class="decorative-hearts my-4">
+                            <i class="bi bi-heart-fill"></i>
+                            <i class="bi bi-heart-fill"></i>
+                            <i class="bi bi-heart-fill"></i>
+                        </div>
+
+                        <!-- Special Message -->
+                        <div class="special-message mt-4">
+                            <h3 class="h4 pink-text mb-3">You Mean Everything to Me</h3>
+                            <div class="row g-3 mt-2">
+                                <div class="col-md-4">
+                                    <div class="feature-box">
+                                        <i class="bi bi-heart-pulse-fill feature-icon"></i>
+                                        <p class="text-white mt-2">My Heart</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="feature-box">
+                                        <i class="bi bi-stars feature-icon"></i>
+                                        <p class="text-white mt-2">My Star</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="feature-box">
+                                        <i class="bi bi-rainbow feature-icon"></i>
+                                        <p class="text-white mt-2">My Everything</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer Message -->
+                        <div style="margin-top: 3rem;">
+                            <p class="text-white-50" style="font-size: 0.95rem;">from Wes "Shehateskuro"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Background Audio -->
+    <audio id="backgroundAudio" loop>
+        <source src="./Kiss of Life - Sade (youtube).mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check if user is authenticated
+        if (sessionStorage.getItem('authenticated') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        // Play background audio on page load
+        const backgroundAudio = document.getElementById('backgroundAudio');
+        const playBtn = document.getElementById('playBtn');
+        const recordAlbum = document.getElementById('recordAlbum');
+
+        // Play button toggles audio and record spin
+        playBtn.addEventListener('click', function(){
+            if (backgroundAudio.paused) {
+                backgroundAudio.play();
+                recordAlbum.classList.remove('paused');
+                playBtn.textContent = '⏸️';
+            } else {
+                backgroundAudio.pause();
+                recordAlbum.classList.add('paused');
+                playBtn.textContent = '▶️';
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            backgroundAudio.play().catch(e => console.log('Audio play error:', e));
+            recordAlbum.classList.remove('paused');
+            playBtn.textContent = '⏸️';
+        });
+    </script>
+</body>
+</html>
+
